@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Galveston</title>
+<title>Galveston, Dec. 25–27, 2026</title>
 <meta name="claude:search" content="A three-day Christmas weekend itinerary for Galveston and Houston, Texas, Dec. 25–27, 2026. Day-by-day checklist timeline where each stop can be marked done: historic buildings on the Strand, Moody Gardens Holiday Lights Trail, USS Stewart, Bishop’s Palace, Moody Mansion and Houston’s City Lights holiday villages. Decorated with a string of holiday lights in brick red and Gulf blue. Also a travel plan or weekend getaway schedule.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Young+Serif&display=swap">
 <style>
@@ -79,6 +79,8 @@ ol.timeline li:has(input.done:checked) .time,
 ol.timeline li:has(input.done:checked) .what{opacity:.55}
 ol.timeline li:has(input.done:checked) h3{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--brick)}
 @media(max-width:560px){ol.timeline li{grid-template-columns:1fr}}
+.opt{display:inline-block;margin-left:10px;padding:2px 10px;border:1.5px dashed var(--brass);border-radius:999px;font:700 .72rem/1.5 "Instrument Sans",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--brass);vertical-align:middle}
+input.done[data-optional]{border-style:dashed}
 
 footer{padding:40px 0 56px;color:var(--muted);font-size:.9rem}
 footer .lights{margin-bottom:24px}
@@ -186,7 +188,7 @@ footer .lights{margin-bottom:24px}
 <section class="day" id="sun" aria-labelledby="sun-h">
   <div class="day-head">
     <span class="num" aria-hidden="true">27</span>
-    <div><h2 id="sun-h">Sunday, Dec. 27</h2><p class="sub">Check out and head to Houston</p><p class="sub progress" data-progress="sun"></p></div>
+    <div><h2 id="sun-h">Sunday, Dec. 27</h2><p class="sub">Check out, railroad museum, then an optional stop in Houston</p><p class="sub progress" data-progress="sun"></p></div>
   </div>
   <ol class="timeline">
     <li>
@@ -196,9 +198,16 @@ footer .lights{margin-bottom:24px}
       <p>Pack up and drive to Houston.</p></div>
     </li>
     <li>
-      <input type="checkbox" class="done" aria-label="Mark done: City Lights holiday villages">
+      <input type="checkbox" class="done" aria-label="Mark done: Galveston Railroad Museum">
       <span class="time">Late morning</span>
-      <div class="what"><h3>City Lights holiday villages, Downtown Houston</h3>
+      <div class="what"><h3>Galveston Railroad Museum</h3>
+      <p>A last stop after checking out, before leaving the island.</p></div>
+    </li>
+    <li>
+      <input type="checkbox" class="done" data-optional aria-label="Mark done: City Lights holiday villages (optional)">
+      <span class="time">Afternoon</span>
+      <div class="what"><h3>City Lights holiday villages, Downtown Houston <span class="opt">Optional</span></h3>
+      <p>Only if time and energy allow. Skipping this one is perfectly fine.</p>
       <p>Look for the displays near Main Street. Pick a few public ones for photos, then head out.</p>
       <p class="note"><strong>Worth knowing:</strong> this is a self-guided daytime visit, not a scheduled show. The displays won’t glow the way they do after dark, and individual sites may have their own access hours.</p></div>
     </li>
@@ -217,7 +226,7 @@ footer .lights{margin-bottom:24px}
   try{ saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ saved={}; }
   function update(){
     document.querySelectorAll('section.day').forEach(function(s){
-      var all=s.querySelectorAll('input.done'), n=0;
+      var all=s.querySelectorAll('input.done:not([data-optional])'), n=0;
       all.forEach(function(b){ if(b.checked) n++; });
       var p=s.querySelector('[data-progress]');
       p.textContent = n===all.length ? 'All done' : n+' of '+all.length+' done';
