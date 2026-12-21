@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Galveston, Dec. 25–27, 2026</title>
+<meta name="claude:search" content="A three-day Christmas weekend itinerary for Galveston and Houston, Texas, Dec. 25–27, 2026. Day-by-day checklist timeline where each stop can be marked done: historic buildings on the Strand, Moody Gardens Holiday Lights Trail, USS Stewart, Bishop’s Palace, Moody Mansion and Houston’s City Lights holiday villages. Decorated with a string of holiday lights in brick red and Gulf blue. Also a travel plan or weekend getaway schedule.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Young+Serif&display=swap">
+<style>
+:root{
+  --bg:#f5f2ec; --surface:#ffffff; --ink:#14262e; --muted:#51656d;
+  --gulf:#17506b; --brick:#a2402b; --brass:#8a6a1f; --line:#d6d0c3; --wire:#3a4a50;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1c22; --surface:#16272f; --ink:#ece7dc; --muted:#9fb1b8;
+    --gulf:#7fbad6; --brick:#e0866f; --brass:#d3b365; --line:#2b414b; --wire:#6f8791;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1c22; --surface:#16272f; --ink:#ece7dc; --muted:#9fb1b8;
+  --gulf:#7fbad6; --brick:#e0866f; --brass:#d3b365; --line:#2b414b; --wire:#6f8791;
+}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Young Serif",Georgia,"Times New Roman",serif;font-weight:400;margin:0;line-height:1.1}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+
+header.top{padding:56px 0 30px}
+header.top h1{font-size:clamp(2.4rem,8vw,4.2rem);max-width:12ch}
+header.top p{margin:18px 0 0;color:var(--muted);max-width:52ch}
+.stops{display:flex;flex-wrap:wrap;gap:8px 22px;margin:22px 0 0;padding:0;list-style:none;font-weight:600;color:var(--gulf)}
+
+/* string of holiday lights */
+.lights{height:34px;background:
+  linear-gradient(var(--wire),var(--wire)) 0 4px/100% 2px no-repeat,
+  radial-gradient(circle at 16px 20px,#d93b30 0 6px,transparent 7px),
+  radial-gradient(circle at 56px 20px,#2f9a54 0 6px,transparent 7px),
+  radial-gradient(circle at 96px 20px,#e8b93a 0 6px,transparent 7px),
+  radial-gradient(circle at 136px 20px,#3f8bd0 0 6px,transparent 7px);
+  background-size:100% 100%,160px 34px,160px 34px,160px 34px,160px 34px;
+  background-repeat:no-repeat,repeat-x,repeat-x,repeat-x,repeat-x;
+  border-bottom:1px solid var(--line)}
+@media (prefers-reduced-motion:no-preference){
+  .lights{animation:glow 3.2s ease-in-out infinite alternate}
+  @keyframes glow{from{filter:brightness(.88)}to{filter:brightness(1.18)}}
+}
+
+nav.days{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+nav.days .wrap{display:flex;gap:8px;padding-top:10px;padding-bottom:10px}
+nav.days a{flex:1;text-align:center;text-decoration:none;color:var(--ink);padding:8px 6px;border:1px solid var(--line);border-radius:4px;font-weight:600;font-size:.95rem}
+nav.days a:hover{border-color:var(--gulf)}
+nav.days a[aria-current="true"]{background:var(--gulf);border-color:var(--gulf);color:var(--bg)}
+
+section.day{padding:48px 0 12px}
+.day-head{display:flex;align-items:baseline;gap:18px;margin-bottom:6px}
+.day-head .num{font-family:"Young Serif",Georgia,serif;font-size:clamp(4rem,16vw,6.5rem);line-height:.9;color:var(--brick)}
+.day-head h2{font-size:clamp(1.5rem,5vw,2.1rem)}
+.day-head .sub{margin:4px 0 0;color:var(--muted)}
+.progress{font-weight:600;color:var(--gulf)}
+.progress.all{color:#2f8a4f}
+
+ol.timeline{list-style:none;margin:28px 0 0;padding:0;border-left:2px solid var(--gulf)}
+ol.timeline li{display:grid;grid-template-columns:130px 1fr;gap:6px 20px;padding:0 0 26px 28px;position:relative}
+input.done{appearance:none;-webkit-appearance:none;position:absolute;left:-13px;top:.2em;margin:0;width:24px;height:24px;border-radius:50%;background:var(--bg);border:2px solid var(--gulf);cursor:pointer;display:grid;place-content:center}
+input.done::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px);opacity:0}
+input.done:checked{background:#2f8a4f;border-color:#2f8a4f}
+input.done:checked::after{opacity:1}
+.time{font-weight:700;color:var(--gulf);font-variant-numeric:tabular-nums}
+.what h3{font-size:1.25rem;margin-bottom:4px}
+.what p{margin:0;max-width:58ch}
+.note{margin-top:8px!important;font-size:.95rem;color:var(--muted)}
+.note strong{color:var(--ink)}
+ol.timeline li:has(input.done:checked) .time,
+ol.timeline li:has(input.done:checked) .what{opacity:.55}
+ol.timeline li:has(input.done:checked) h3{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--brick)}
+@media(max-width:560px){ol.timeline li{grid-template-columns:1fr}}
+
+footer{padding:40px 0 56px;color:var(--muted);font-size:.9rem}
+footer .lights{margin-bottom:24px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:4}
+.snow span{position:absolute;top:-30px;color:#8fb6cc;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(40px,105vh) rotate(180deg)}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <h1>Galveston</h1>
+    <p>Three days of historic buildings, holiday lights and one old Navy destroyer. Friday, Dec. 25 through Sunday, Dec. 27, 2026.</p>
+    <ul class="stops">
+      <li>The Strand</li><li>Moody Gardens</li><li>USS Stewart</li><li>Bishop’s Palace</li><li>Moody Mansion</li><li>City Lights</li>
+    </ul>
+  </div>
+</header>
+
+<nav class="days" aria-label="Jump to a day">
+  <div class="wrap">
+    <a href="#fri" data-day="fri">Fri 25</a>
+    <a href="#sat" data-day="sat">Sat 26</a>
+    <a href="#sun" data-day="sun">Sun 27</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section class="day" id="fri" aria-labelledby="fri-h">
+  <div class="day-head">
+    <span class="num" aria-hidden="true">25</span>
+    <div><h2 id="fri-h">Friday, Dec. 25</h2><p class="sub">Christmas Day: arrive, explore, lights</p><p class="sub progress" data-progress="fri"></p></div>
+  </div>
+  <ol class="timeline">
+    <li>
+      <input type="checkbox" class="done" aria-label="Mark done: Early arrivals explore the East End">
+      <span class="time">10 a.m.–2 p.m.</span>
+      <div class="what"><h3>Early arrivals explore the East End</h3>
+      <p>Wander the East End’s historic buildings at a relaxed pace.</p></div>
+    </li>
+    <li>
+      <input type="checkbox" class="done" aria-label="Mark done: Meet up and drop bags">
+      <span class="time">Around 2 p.m.</span>
+      <div class="what"><h3>Meet up and drop bags</h3>
+      <p>Everyone meets, bags go to the Airbnb, then the group walks the Strand and the buildings nearby.</p></div>
+    </li>
+    <li>
+      <input type="checkbox" class="done" aria-label="Mark done: Early Christmas dinner">
+      <span class="time">Early evening</span>
+      <div class="what"><h3>Early Christmas dinner</h3>
+      <p>Dinner arranged ahead of time.</p></div>
+    </li>
+    <li>
+      <input type="checkbox" class="done" aria-label="Mark done: Moody Gardens Holiday Lights Trail">
+      <span class="time">After dinner</span>
+      <div class="what"><h3>Moody Gardens Holiday Lights Trail</h3>
+      <p>The trail only, then back to the Airbnb.</p>
+      <p class="note"><strong>Check first:</strong> the trail’s Christmas Day hours and ticket availability.</p></div>
+    </li>
+  </ol>
+</section>
+
+<section class="day" id="sat" aria-labelledby="sat-h">
+  <div class="day-head">
+    <span class="num" aria-hidden="true">26</span>
+    <div><h2 id="sat-h">Saturday, Dec. 26</h2><p class="sub">Ship, lunch and two historic houses</p><p class="sub progress" data-progress="sat"></p></div>
+  </div>
+  <ol class="timeline">
+    <li>
+      <input type="checkbox" class="done" aria-label="Mark done: USS Stewart">
+      <span class="time">9 a.m.–12 p.m.</span>
+      <div class="what"><h3>USS Stewart, Galveston Naval Museum</h3>
+      <p>Spend the morning aboard Stewart. Skipping the Cavalla is fine.</p>
+      <p class="note"><strong>Hours:</strong> open daily 9 a.m.–5 p.m., gate closes at 4 p.m.</p></div>
+    </li>
+    <li>
+      <input type="checkbox" class="done" aria-label="Mark done: Lunch downtown">
+      <span class="time">12–1 p.m.</span>
+      <div class="what"><h3>Lunch downtown</h3></div>
+    </li>
+    <li>
+      <input type="checkbox" class="done" aria-label="Mark done: Bishop’s Palace">
+      <span class="time">1:15–2:30 p.m.</span>
+      <div class="what"><h3>Bishop’s Palace</h3>
+      <p class="note" style="margin-top:0!important">Open until 5 p.m. The last ticket is sold at 4 p.m.</p></div>
+    </li>
+    <li>
+      <input type="checkbox" class="done" aria-label="Mark done: Moody Mansion">
+      <span class="time">2:45–4 p.m.</span>
+      <div class="what"><h3>Moody Mansion</h3>
+      <p class="note" style="margin-top:0!important">Open until 5 p.m. Last entry is at 4 p.m.</p></div>
+    </li>
+    <li>
+      <input type="checkbox" class="done" aria-label="Mark done: Dinner in Galveston">
+      <span class="time">Evening</span>
+      <div class="what"><h3>Dinner in Galveston</h3>
+      <p>Then back to the Airbnb.</p></div>
+    </li>
+  </ol>
+</section>
+
+<section class="day" id="sun" aria-labelledby="sun-h">
+  <div class="day-head">
+    <span class="num" aria-hidden="true">27</span>
+    <div><h2 id="sun-h">Sunday, Dec. 27</h2><p class="sub">Check out and head to Houston</p><p class="sub progress" data-progress="sun"></p></div>
+  </div>
+  <ol class="timeline">
+    <li>
+      <input type="checkbox" class="done" aria-label="Mark done: Check out of the Airbnb">
+      <span class="time">Morning</span>
+      <div class="what"><h3>Check out of the Airbnb</h3>
+      <p>Pack up and drive to Houston.</p></div>
+    </li>
+    <li>
+      <input type="checkbox" class="done" aria-label="Mark done: City Lights holiday villages">
+      <span class="time">Late morning</span>
+      <div class="what"><h3>City Lights holiday villages, Downtown Houston</h3>
+      <p>Look for the displays near Main Street. Pick a few public ones for photos, then head out.</p>
+      <p class="note"><strong>Worth knowing:</strong> this is a self-guided daytime visit, not a scheduled show. The displays won’t glow the way they do after dark, and individual sites may have their own access hours.</p></div>
+    </li>
+  </ol>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">Galveston, Dec. 25–27, 2026. Hours can change on holidays, so check each site before leaving.</div>
+</footer>
+
+<script>
+(function(){
+  var KEY='galveston-trip-done', boxes=document.querySelectorAll('input.done'), saved={};
+  try{ saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ saved={}; }
+  function update(){
+    document.querySelectorAll('section.day').forEach(function(s){
+      var all=s.querySelectorAll('input.done'), n=0;
+      all.forEach(function(b){ if(b.checked) n++; });
+      var p=s.querySelector('[data-progress]');
+      p.textContent = n===all.length ? 'All done' : n+' of '+all.length+' done';
+      p.classList.toggle('all', n===all.length);
+    });
+  }
+  boxes.forEach(function(b,i){
+    if(saved[i]) b.checked=true;
+    b.addEventListener('change',function(){
+      var out={}; boxes.forEach(function(x,j){ if(x.checked) out[j]=1; });
+      try{ localStorage.setItem(KEY,JSON.stringify(out)); }catch(e){}
+      update();
+    });
+  });
+  update();
+
+  var links=document.querySelectorAll('nav.days a'), secs=document.querySelectorAll('section.day'), lock=0;
+  function setActive(id){
+    links.forEach(function(l){ l.setAttribute('aria-current', l.dataset.day===id ? 'true' : 'false'); });
+  }
+  function onScroll(){
+    if(Date.now()<lock) return;
+    var id=secs[0].id, y=window.innerHeight*0.4;
+    secs.forEach(function(s){ if(s.getBoundingClientRect().top<=y) id=s.id; });
+    setActive(id);
+  }
+  links.forEach(function(l){
+    l.addEventListener('click',function(){ setActive(l.dataset.day); lock=Date.now()+1000; });
+  });
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  onScroll();
+})();
+</script>
+<script>
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var box=document.createElement('div');box.className='snow';box.setAttribute('aria-hidden','true');
+  for(var i=0;i<36;i++){
+    var s=document.createElement('span');s.textContent='❄';
+    s.style.left=(Math.random()*100)+'%';
+    s.style.fontSize=(10+Math.random()*12)+'px';
+    s.style.animationDuration=(9+Math.random()*10)+'s';
+    s.style.animationDelay=(-Math.random()*18)+'s';
+    s.style.opacity=(0.35+Math.random()*0.4);
+    box.appendChild(s);
+  }
+  document.body.appendChild(box);
+})();
+</script>
+</body>
+</html>
